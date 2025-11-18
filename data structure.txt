@@ -1,0 +1,116 @@
+Algorithm (Using Arrays + Loops Only)
+Algorithm SumDistinct(Set1[1…n1], Set2[1…n2])
+    sum ← 0
+
+    // Step 1: Add elements in Set1 that are NOT in Set2
+    For i ← 1 to n1 do
+        found ← false
+        For j ← 1 to n2 do
+            If Set1[i] = Set2[j] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + Set1[i]
+        EndIf
+    EndFor
+
+    // Step 2: Add elements in Set2 that are NOT in Set1
+    For j ← 1 to n2 do
+        found ← false
+        For i ← 1 to n1 do
+            If Set2[j] = Set1[i] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + Set2[j]
+        EndIf
+    EndFor
+
+    Output sum
+EndAlgorithm
+
+Example
+Set1 = [3, 1, 7, 9]
+Set2 = [2, 4, 1, 9, 3]
+Distinct elements = 2, 4, 7
+Sum = 13
+
+
+
+Problem 2 — Dot Product + Orthogonality Check
+We need:
+
+
+A procedure dot_product(v1, v2, n, ps) → outputs result through parameter ps.
+
+
+An algorithm that uses the procedure to check whether vector pairs are orthogonal.
+
+
+A modified version where dot_product is a function instead of a procedure.
+
+
+
+A. Dot Product as a PROCEDURE
+Procedure: dot_product
+Procedure dot_product(v1[1…n], v2[1…n], n, ps)
+    ps ← 0
+    For i ← 1 to n do
+        ps ← ps + (v1[i] * v2[i])
+    EndFor
+EndProcedure
+
+
+B. Algorithm: Check Orthogonality for n Pairs (Using PROCEDURE)
+Algorithm CheckOrthogonality(Pairs)
+    Input number_of_pairs
+
+    For k ← 1 to number_of_pairs do
+        Input size n
+        Input vector v1[1…n]
+        Input vector v2[1…n]
+
+        Call dot_product(v1, v2, n, ps)
+
+        If ps = 0 then
+            Output "Vectors ", k, " are orthogonal"
+        Else
+            Output "Vectors ", k, " are NOT orthogonal"
+        EndIf
+    EndFor
+EndAlgorithm
+
+
+C. Modified Version — Dot Product as a FUNCTION
+Function dot_product
+Function dot_product(v1[1…n], v2[1…n], n)
+    ps ← 0
+    For i ← 1 to n do
+        ps ← ps + (v1[i] * v2[i])
+    EndFor
+    Return ps
+EndFunction
+
+
+D. Orthogonality Check Using FUNCTION
+Algorithm CheckOrthogonality_UsingFunction
+    Input number_of_pairs
+
+    For k ← 1 to number_of_pairs do
+        Input size n
+        Input vector v1[1…n]
+        Input vector v2[1…n]
+
+        ps ← dot_product(v1, v2, n)
+
+        If ps = 0 then
+            Output "Vectors ", k, " are orthogonal"
+        Else
+            Output "Vectors ", k, " are NOT orthogonal"
+        EndIf
+    EndFor
+EndAlgorithm
+
+
